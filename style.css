@@ -1,3 +1,4 @@
+
 /* Reset básico e importación visual */
 * {
     box-sizing: border-box;
@@ -6,13 +7,13 @@
 }
 
 body {
-    background-color: #0f172a; /* Fondo oscuro estilo Gamer */
+    background-color: #0f172a;
     color: #f8fafc;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     padding: 20px;
 }
 
-/* Contenedor Principal */
+/* Contenedor principal */
 .contenedor-principal {
     max-width: 750px;
     margin: 30px auto;
@@ -28,6 +29,7 @@ h1 {
     margin-bottom: 25px;
 }
 
+/* Campos generales */
 .campo {
     margin-bottom: 20px;
 }
@@ -38,7 +40,8 @@ h1 {
     color: #94a3b8;
 }
 
-.campo select, .campo input[type="number"] {
+.campo select,
+.campo input[type="number"] {
     width: 100%;
     padding: 10px;
     background-color: #334155;
@@ -48,7 +51,66 @@ h1 {
     font-size: 1rem;
 }
 
-/* FLEXBOX: Elástica para la cuadrícula de componentes extras */
+.campo select:focus,
+.campo input[type="number"]:focus {
+    outline: 2px solid #38bdf8;
+    border-color: #38bdf8;
+}
+
+/* Fieldsets de neumáticos y mejoras */
+fieldset {
+    border: 1px solid #475569;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 8px;
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+/* Neumáticos y mejoras en dos columnas usando Flexbox */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Cada opción ocupa aproximadamente la mitad del contenedor */
+.radio-group .option-label,
+.checkbox-group .option-label {
+    width: calc(50% - 7.5px);
+    background-color: #334155;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.radio-group .option-label:hover,
+.checkbox-group .option-label:hover {
+    background-color: #475569;
+    transform: translateY(-2px);
+}
+
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: #0ea5e9;
+}
+
+/* Cuadrícula anterior de componentes */
 .seccion-checkboxes {
     border: 1px solid #475569;
     padding: 20px;
@@ -58,12 +120,12 @@ h1 {
 
 .grid-componentes {
     display: flex;
-    flex-wrap: wrap; /* Permite saltar de línea si la pantalla se reduce */
+    flex-wrap: wrap;
     gap: 15px;
 }
 
 .grid-componentes label {
-    flex: 1 1 200px; /* Base elástica para diseño responsivo */
+    flex: 1 1 200px;
     background-color: #334155;
     padding: 10px;
     border-radius: 6px;
@@ -71,11 +133,15 @@ h1 {
     font-size: 0.9rem;
 }
 
+.grid-componentes label:hover {
+    background-color: #475569;
+}
+
 .campo-checkbox {
     margin-bottom: 25px;
 }
 
-/* FLEXBOX: Alinea el botón a la izquierda y el total a la derecha */
+/* Acciones */
 .acciones {
     display: flex;
     justify-content: space-between;
@@ -96,11 +162,18 @@ button {
     border-radius: 6px;
     cursor: pointer;
     font-size: 1rem;
-    transition: background 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
 }
 
 button:hover {
     background-color: #0284c7;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 #total-pantalla {
@@ -108,7 +181,7 @@ button:hover {
     font-size: 1.4rem;
 }
 
-/* FLEXBOX: Distribución horizontal de la galería hecha en casa */
+/* Galería */
 .galeria-equipos h2 {
     margin-top: 40px;
     color: #38bdf8;
@@ -128,13 +201,50 @@ button:hover {
     height: 120px;
     border-radius: 8px;
     border: 2px dashed #475569;
+    overflow: hidden;
 }
 
 .placeholder-foto {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
     height: 100%;
     color: #94a3b8;
     font-size: 0.9rem;
+    object-fit: cover;
+}
+
+/* Diseño responsivo */
+@media (max-width: 600px) {
+    .contenedor-principal {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    /* En celulares las opciones pasan a una columna */
+    .radio-group .option-label,
+    .checkbox-group .option-label {
+        width: 100%;
+    }
+
+    .acciones {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .flex-galeria {
+        flex-direction: column;
+    }
+
+    .tarjeta-foto {
+        flex: none;
+        width: 100%;
+        height: 180px;
+    }
 }

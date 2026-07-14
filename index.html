@@ -3,86 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cotizador de PC Gamer</title>
+
+    <title>Configurador de Mario Kart</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="contenedor-principal">
-        <h1>Configura tu PC Gamer</h1>
-        
-        <form id="formulario-pc">
+
+        <h1>Configura tu Kart</h1>
+
+        <form id="formulario-kart">
             <div class="campo">
-                <label for="procesador">Selecciona el Procesador Base:</label>
-                <select id="procesador" required>
-                    <option value="1800">Intel Core i3 / AMD Ryzen 3 - $1,800 MXN</option>
-                    <option value="3500">Intel Core i5 / AMD Ryzen 5 - $3,500 MXN</option>
-                    <option value="8200">Intel Core i9 / AMD Ryzen 9 - $8,200 MXN</option>
+                <label for="corredor">
+                    Selecciona tu corredor:
+                </label>
+
+                <select id="corredor" required>
+                    <option value="">Selecciona un corredor</option>
+
+                    <option value="mario" data-base="60">
+                        Mario - Poder base: 60
+                    </option>
+
+                    <option value="peach" data-base="45">
+                        Peach - Poder base: 45
+                    </option>
+
+                    <option value="bowser" data-base="80">
+                        Bowser - Poder base: 80
+                    </option>
+                    
+                    <option value="yoshi" data-base="40">
+                        Yoshi - Poder base: 40
+                    </option>
+
+                    <option value="luigi" data-base="50">
+                        Luigi - Poder base: 50
+                    </option>
                 </select>
             </div>
 
-            <div class="campo">
-                <label for="tarjeta">Selecciona la Tarjeta Madre:</label>
-                <select id="tarjeta" required>
-                    <option value="1200">Estándar (Básica) - $1,200 MXN</option>
-                    <option value="2800">Gaming Wi-Fi (+ $1,600 MXN adicionales)</option>
-                    <option value="5500">Pro Overclocking (+ $4,300 MXN adicionales)</option>
-                </select>
-            </div>
+            <fieldset class="seccion-radios">
 
-            <fieldset class="seccion-checkboxes">
-                <legend>Componentes adicionales opcionales:</legend>
-                <div class="grid-componentes">
-                    <label><input type="checkbox" class="componente-extra" value="900"> Memoria RAM 16GB (+ $900)</label>
-                    <label><input type="checkbox" class="componente-extra" value="1500"> Enfriamiento Líquido (+ $1,500)</label>
-                    <label><input type="checkbox" class="componente-extra" value="3500"> Tarjeta Gráfica Dedicada (+ $3,500)</label>
-                    <label><input type="checkbox" class="componente-extra" value="350"> Tiras de Luces LED RGB (+ $350)</label>
-                    <label><input type="checkbox" class="componente-extra" value="1100"> SSD NVMe 1TB Extra (+ $1,100)</label>
-                    <label><input type="checkbox" class="componente-extra" value="1200"> Fuente de Poder Certificada (+ $1,200)</label>
-                    <label><input type="checkbox" class="componente-extra" value="650"> Ventiladores RGB (Pack 3) (+ $650)</label>
-                    <label><input type="checkbox" class="componente-extra" value="800"> Tarjeta de Sonido Dedicada (+ $800)</label>
+                <legend>Selecciona los neumáticos:</legend>
+
+                <div class="grid-opciones">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="neumaticos"
+                            value="0"
+                            checked
+                        >
+                        Estándar (0 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="neumaticos"
+                            value="20"
+                        >
+                        Deportivos (+20 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="neumaticos"
+                            value="-10"
+                        >
+                        Acero (-10 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="neumaticos"
+                            value="30"
+                        >
+                        Ligeros (+30 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="neumaticos"
+                            value="-20"
+                        >
+                        Robustos (-20 puntos)
+                    </label>
+
                 </div>
+
             </fieldset>
 
-            <div class="campo">
-                <label for="cantidad">Cantidad de Computadoras a cotizar:</label>
-                <input type="number" id="cantidad" min="1" value="1" required>
-            </div>
+            <fieldset class="seccion-checkboxes">
 
-            <div class="campo-checkbox">
-                <label>
-                    <input type="checkbox" id="ensamble" value="500"> ¿Incluir Ensamble Profesional y Testeo de Rendimiento? (+ $500 MXN)
+                <legend>Mejoras acumulables del Kart:</legend>
+
+                <div class="grid-mejoras">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="mejora-kart"
+                            value="20"
+                        >
+                        Turbo (+20 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="mejora-kart"
+                            value="10"
+                        >
+                        Planeador (+10 puntos)
+                    </label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="mejora-kart"
+                            value="50"
+                        >
+                        Estrella (+50 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="mejora-kart"
+                            value="-15"
+                        >
+                        Bananas (-15 puntos)
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="mejora-kart"
+                            value="-25"
+                        >
+                        Bill Bala (-25 puntos)
+                    </label>
+
+                </div>
+
+            </fieldset>
+            <div class="campo">
+
+                <label for="nivel-motor">
+                    Nivel del motor, del 1 al 9:
                 </label>
+
+                <input
+                    type="number"
+                    id="nivel-motor"
+                    min="1"
+                    max="9"
+                    value="1"
+                    required
+                >
+
             </div>
 
             <div class="acciones">
-                <button type="button" id="btn-calcular">Calcular Presupuesto</button>
-                <h3>Total Estimado: <span id="total-pantalla">$0.00</span></h3>
+
+                <button type="button" id="btn-calcular">
+                    Calcular poder total
+                </button>
+
+                <h3>
+                    Poder total:
+                    <span id="total-pantalla">0 puntos</span>
+                </h3>
+
             </div>
+
         </form>
 
-        <section class="galeria-equipos">
-            <h2>Nuestros Componentes Destacados</h2>
-            <div class="flex-galeria">
-                <div class="tarjeta-foto">
-                    <div class="placeholder-foto">
-                        <img class="placeholder-foto" src="img/procesador.jpg" alt="Procesador Gamer">
-                    </div>
-                </div>
-                <div class="tarjeta-foto">
-                    <div class="placeholder-foto">
-                        <img class="placeholder-foto" src="img/tarjetaMadre.png" alt="Tarjeta Madre Gamer">
-                    </div>
-                </div>
-                <div class="tarjeta-foto">
-                    <div class="placeholder-foto">
-                        <img class="placeholder-foto" src="img/gabinete.png" alt="Gabinete Gamer">
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
