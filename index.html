@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador de PC Gamer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="contenedor-principal">
+        <h1>Configura tu PC Gamer</h1>
+        
+        <form id="formulario-pc">
+            <div class="campo">
+                <label for="procesador">Selecciona el Procesador Base:</label>
+                <select id="procesador" required>
+                    <option value="1800">Intel Core i3 / AMD Ryzen 3 - $1,800 MXN</option>
+                    <option value="3500">Intel Core i5 / AMD Ryzen 5 - $3,500 MXN</option>
+                    <option value="8200">Intel Core i9 / AMD Ryzen 9 - $8,200 MXN</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="tarjeta">Selecciona la Tarjeta Madre:</label>
+                <select id="tarjeta" required>
+                    <option value="1200">Estándar (Básica) - $1,200 MXN</option>
+                    <option value="2800">Gaming Wi-Fi (+ $1,600 MXN adicionales)</option>
+                    <option value="5500">Pro Overclocking (+ $4,300 MXN adicionales)</option>
+                </select>
+            </div>
+
+            <fieldset class="seccion-checkboxes">
+                <legend>Componentes adicionales opcionales:</legend>
+                <div class="grid-componentes">
+                    <label><input type="checkbox" class="componente-extra" value="900"> Memoria RAM 16GB (+ $900)</label>
+                    <label><input type="checkbox" class="componente-extra" value="1500"> Enfriamiento Líquido (+ $1,500)</label>
+                    <label><input type="checkbox" class="componente-extra" value="3500"> Tarjeta Gráfica Dedicada (+ $3,500)</label>
+                    <label><input type="checkbox" class="componente-extra" value="350"> Tiras de Luces LED RGB (+ $350)</label>
+                    <label><input type="checkbox" class="componente-extra" value="1100"> SSD NVMe 1TB Extra (+ $1,100)</label>
+                    <label><input type="checkbox" class="componente-extra" value="1200"> Fuente de Poder Certificada (+ $1,200)</label>
+                    <label><input type="checkbox" class="componente-extra" value="650"> Ventiladores RGB (Pack 3) (+ $650)</label>
+                    <label><input type="checkbox" class="componente-extra" value="800"> Tarjeta de Sonido Dedicada (+ $800)</label>
+                </div>
+            </fieldset>
+
+            <div class="campo">
+                <label for="cantidad">Cantidad de Computadoras a cotizar:</label>
+                <input type="number" id="cantidad" min="1" value="1" required>
+            </div>
+
+            <div class="campo-checkbox">
+                <label>
+                    <input type="checkbox" id="ensamble" value="500"> ¿Incluir Ensamble Profesional y Testeo de Rendimiento? (+ $500 MXN)
+                </label>
+            </div>
+
+            <div class="acciones">
+                <button type="button" id="btn-calcular">Calcular Presupuesto</button>
+                <h3>Total Estimado: <span id="total-pantalla">$0.00</span></h3>
+            </div>
+        </form>
+
+        <section class="galeria-equipos">
+            <h2>Nuestros Componentes Destacados</h2>
+            <div class="flex-galeria">
+                <div class="tarjeta-foto">
+                    <div class="placeholder-foto">
+                        <img class="placeholder-foto" src="img/procesador.jpg" alt="Procesador Gamer">
+                    </div>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="placeholder-foto">
+                        <img class="placeholder-foto" src="img/tarjetaMadre.png" alt="Tarjeta Madre Gamer">
+                    </div>
+                </div>
+                <div class="tarjeta-foto">
+                    <div class="placeholder-foto">
+                        <img class="placeholder-foto" src="img/gabinete.png" alt="Gabinete Gamer">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
